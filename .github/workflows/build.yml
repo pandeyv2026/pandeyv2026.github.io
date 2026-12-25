@@ -1,0 +1,33 @@
+name: Build website
+on:
+  push:
+    branches: [main]
+    paths: ['source/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Get tools and fonts
+        run: |
+          pip install -q numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93 pillow==13.0.0 fonttools==4.67.0 brotli
+          npm install --silent --no-save --prefix /tmp/fonts @fontsource-variable/stix-two-text@5.3.1 @fontsource-variable/atkinson-hyperlegible-next@5.3.1 @fontsource-variable/source-sans-3@5.3.2
+      - name: Build index.html
+        run: python source/make.py
+      - name: Save the page and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Build website"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
