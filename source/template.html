@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vikas Pandey, computational biologist, The University of Osaka</title>
+<meta name="description" content="Vikas Pandey builds computer models of the synapse, the brain's wiring and living cells at WPI-PRIMe, The University of Osaka.">
+<link rel="canonical" href="https://pandeyv2026.github.io/">
+<meta property="og:url" content="https://pandeyv2026.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vikas Pandey, computational biologist">
+<meta property="og:description" content="How does a synapse hold on to a memory? Computer models of the synapse, the brain's wiring and living cells.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23a7b1ba'/%3E%3Ccircle cx='17' cy='16' r='7' fill='%231f5a8c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Stix;src:url(data:font/woff2;base64,{{STIX}}) format("woff2");font-weight:400 700}
+@font-face{font-family:Atkinson;src:url(data:font/woff2;base64,{{ATK}}) format("woff2");font-weight:200 800}
+@font-face{font-family:Zero;src:url(data:font/woff2;base64,{{ZERO}}) format("woff2");font-weight:200 900;unicode-range:U+30;size-adjust:104%}
+:root{--ink:#1f262c;--text:#37414a;--soft:#5b6771;--line:#dbe0e4;--wash:#f2f4f6;--blue:#1f5a8c;--sky:#7fb0d6;--tint:#d4e3ef;--navy:#0f3557;--slate:#59646e;--stone:#a7b1ba}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:400 1.125rem/1.6 Zero,Atkinson,Verdana,sans-serif}
+h1,h2,h3,h4{color:var(--ink);margin:0;text-wrap:balance}
+h2,h3,.ask{font-family:Stix,"Times New Roman",serif;font-weight:500;letter-spacing:-.012em}
+p{margin:0 0 1rem;max-width:62ch;text-wrap:pretty}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--navy);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:75rem;margin:0 auto;padding:0 1.75rem}
+.nb{white-space:nowrap}
+.slim{display:none}
+[hidden]{display:none!important}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:.2rem 1.7rem;align-items:center;min-height:3.4rem;overflow-x:auto}
+nav a{color:var(--text);text-decoration:none;white-space:nowrap;padding:.5rem 0;font-size:1rem}
+nav a:hover{color:var(--blue);text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1rem 3rem;align-items:center;padding-top:1.5rem;padding-bottom:3.5rem}
+.who{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.4rem}
+.who img{width:5.1rem;height:5.1rem;border-radius:50%;display:block}
+h1{font-size:1.6rem;font-weight:700}
+.ask{font-size:clamp(2.7rem,5.2vw,4.5rem);line-height:1.02;color:var(--ink);margin:0 0 1.7rem;max-width:11ch;letter-spacing:-.025em}
+.role{font-size:1rem;color:var(--soft);line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin:0}
+figure{margin:0}
+.dropbox{position:relative;aspect-ratio:1/.96;touch-action:pan-y}
+.dropbox img,.dropbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.dropbox canvas{opacity:0;cursor:grab}
+.dropbox canvas:active{cursor:grabbing}
+.dropbox.live canvas{opacity:1}.dropbox.live img{visibility:hidden}
+.cutter{display:flex;align-items:center;gap:1rem;max-width:27rem;margin:.2rem 0 .7rem}
+.cutter label{font-weight:650;color:var(--ink);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:2rem;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--stone);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--stone);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.5rem;height:1.5rem;margin-top:-.63rem;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+input[type=range]::-moz-range-thumb{width:1.2rem;height:1.2rem;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+figcaption,.cap{font-size:1rem;line-height:1.5;color:var(--soft)}
+figcaption p{margin-bottom:.6rem}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;margin:0;padding:0;font-size:1rem;color:var(--text)}
+.key li{display:flex;align-items:center;gap:.5rem}
+.key i{width:.85rem;height:.85rem;border-radius:50%;flex:none}
+
+section{border-top:1px solid var(--line);padding:4.5rem 0}
+h2{font-size:clamp(2.1rem,3.6vw,3rem);line-height:1.06;margin-bottom:1rem}
+h3{font-size:clamp(1.75rem,2.7vw,2.3rem);line-height:1.1}
+h4{font-size:1.15rem;font-weight:700;line-height:1.35}
+.study{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.4rem 3.5rem;padding-top:4rem}
+.study h3{grid-column:1/-1}
+.full{grid-column:1/-1}
+.sw{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+button{font:500 1rem/1.3 Zero,Atkinson,Verdana,sans-serif;padding:.55rem 1rem;border:1px solid var(--stone);background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Zero,Atkinson,Verdana,sans-serif;font-size:17px;fill:var(--text)}
+
+/* synapse */
+.syn g,.syn path,.syn circle{transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .6s,fill .6s}
+.syn .apart{opacity:0}
+.syn .tip{fill:var(--navy)}
+.syn .open{fill:var(--blue);stroke:var(--navy);transition:fill .6s}
+[data-s=off] .syn .low{transform:translateX(222px)}
+[data-s=off] .syn .b1{transform:translateX(-26px)}
+[data-s=off] .syn .b2{transform:translateX(5px)}
+[data-s=off] .syn .b3{transform:translateX(16px)}
+[data-s=off] .syn .b4{transform:translateX(22px)}
+[data-s=off] .syn .tip{fill:#fff}
+[data-s=off] .syn .apart{opacity:1;transition-delay:.6s}
+[data-s=off] .syn .last .open{fill:#fff;stroke:var(--stone)}
+[data-s=off] .syn .last .flow{opacity:0}
+.go .glu circle{animation:out 1s cubic-bezier(.1,.7,.3,1) both}
+@keyframes out{from{transform:var(--o)}to{transform:none}}
+.meter{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:1rem;align-items:center;margin:1.1rem 0 .9rem;color:var(--ink);font-weight:650}
+.bar{height:1.15rem;background:var(--wash);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);transform-origin:0 0;transition:transform 1s cubic-bezier(.5,0,.2,1) .25s}
+[data-s=off] .bar i{transform:scaleX(.76)}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:0 0 .8rem;padding:0;font-size:1rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.5rem;height:1.5rem;flex:none}
+.chain{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem 2rem}
+.chain li{border-top:3px solid var(--blue);padding-top:.8rem}
+[data-s=off] .chain li{border-color:var(--stone)}
+.chain b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:.2rem}
+.chain p{margin:0;line-height:1.5}
+[data-s=on] .off,[data-s=off] .on{display:none}
+.found{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3.5rem;background:var(--wash);padding:2.2rem 2.2rem 1.4rem;margin-top:1.4rem;border-radius:4px}
+.found>h4{grid-column:1/-1;font-size:1.35rem;margin-bottom:-.6rem}
+.mini{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1.4rem;align-items:start}
+.mini.two{grid-template-columns:1fr}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:25rem;margin-bottom:.4rem}
+.pair p{font-size:1rem;margin:.4rem 0 0;line-height:1.35}
+.pair b{color:var(--ink)}
+
+/* tissue */
+.em{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:1200/768;background:#aaa}
+.em>div{position:absolute;inset:0}
+.em img{width:100%;height:100%;display:block}
+.em svg{position:absolute;inset:0;height:100%;mix-blend-mode:multiply}
+.em path{fill:transparent;cursor:pointer;transition:fill .25s;stroke:transparent;stroke-width:2}
+.em path:hover{fill:#c6d9e8;stroke:var(--blue)}
+.em path.t{fill:var(--c)}
+.say{min-height:4.9rem;margin:.9rem 0 .5rem;color:var(--ink)}
+
+/* heart */
+.mito{fill:var(--blue);transition:fill .7s}
+[data-h=off] .mito{fill:#c3cbd2}
+[data-h=off] #beat{stroke:var(--slate)}
+#beat{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linejoin:round}
+
+/* next */
+.road{list-style:none;margin:2.4rem 0 2.6rem;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.road li{padding-right:1.4rem}
+.road .pic{height:6.6rem;margin-bottom:1rem;max-width:10rem}
+.road .mark{position:relative;border-top:3px solid var(--blue);margin:0 -1.4rem 1.1rem 0;height:0}
+.road .mark:before{content:"";position:absolute;left:0;top:-.62rem;width:1rem;height:1rem;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.road .todo .mark,.road .edge .mark{border-top:3px dashed var(--stone)}
+.road .todo .mark:before{background:#fff;box-shadow:0 0 0 2px var(--slate)}
+.road li:last-child .mark{border-color:transparent}
+.road p{margin:.15rem 0 0;font-size:1.02rem;line-height:1.45}
+.road .when{color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 3rem;margin-top:2.6rem}
+
+/* lists */
+.split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:1.4rem 3.5rem}
+.group{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:.8rem 3.5rem;padding:1.8rem 0;border-top:1px solid var(--line)}
+.group h3{font-size:1.5rem}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:1.15rem}
+.list p{margin:0;max-width:72ch;line-height:1.5}
+.list .t{color:var(--ink);font-weight:600}
+.list .m{color:var(--soft);font-size:1.03rem}
+.rows{margin:0 0 2.4rem}
+.rows div{display:grid;grid-template-columns:8.2rem minmax(0,1fr);gap:1rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.rows dt{color:var(--soft)}
+.rows dd{margin:0;max-width:64ch}
+.split h4{margin-bottom:.6rem}
+footer{background:var(--wash);border-top:1px solid var(--line);padding:4rem 0}
+footer .ask{font-size:clamp(1.9rem,3.4vw,2.7rem);max-width:22ch;margin-bottom:1rem;line-height:1.1}
+
+@media(max-width:60rem){
+ .hero,.study,.found,.split,.group{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-top:2.5rem}
+ .chain{grid-template-columns:1fr 1fr}
+ .cols{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+ .road{grid-template-columns:minmax(0,1fr);gap:0}
+ .road li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:0 1.2rem;padding:0 0 1.6rem 1.5rem;border-left:3px solid var(--blue);position:relative}
+ .road li.todo,.road li.edge{border-left:3px dashed var(--stone)}
+ .road li:last-child{border-color:transparent}
+ .road .pic{grid-row:1/span 4;height:auto;margin:0}
+ .road .mark{position:static;border:0!important;margin:0;height:0;grid-column:2}
+ .road .mark:before{left:-.65rem;top:.35rem}
+ section{padding:3.2rem 0}.study{padding-top:3rem}
+}
+@media(max-width:36rem){
+ .wrap{padding:0 1.25rem}
+ .wide{display:none}.slim{display:inline}nav .wrap{gap:.2rem .8rem;justify-content:space-between}
+ .hero{padding-top:2.2rem;padding-bottom:3rem}
+ .chain{grid-template-columns:1fr}
+ .found{margin-left:-1.25rem;margin-right:-1.25rem;padding:1.8rem 1.25rem 1rem;border-radius:0}
+ .rows div{grid-template-columns:1fr;gap:.05rem}
+ .em{aspect-ratio:1/1}.em>div{inset:0 auto 0 -28%;width:156.25%}
+ .syn text{font-size:27px}.heart text{font-size:27px}
+ .sw button{flex:1 1 auto}
+ .mini{grid-template-columns:6.5rem minmax(0,1fr);gap:1rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;animation:none!important}html{scroll-behavior:auto}#play{display:none}}
+@media print{nav,.sw,.cutter{display:none}.hero,.study{display:block}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><a href="#research">Research</a><a href="#next"><span class="wide">What comes next</span><span class="slim">Next</span></a><a href="#papers">Papers</a><a href="#cv">CV</a><a href="#contact">Contact</a></div></nav>
+<main>
+<header class="hero wrap">
+ <div>
+  <div class="who"><img src="data:image/webp;base64,{{ME}}" width="92" height="92" alt="Portrait of Vikas Pandey"><h1>Vikas Pandey</h1></div>
+  <p class="ask">How does a synapse hold on to a memory?</p>
+  <p>I am a computational biologist at The University of Osaka. I build computer models of living things that are hard to watch directly: the proteins inside a synapse, the wiring of the brain, and the signals inside a cell.</p>
+  <p class="role">Specially Appointed Assistant Professor, Premium Research Institute for Human Metaverse Medicine <span class="nb">(WPI-PRIMe)</span>. Visiting scientist at RIKEN and Fujita Health University.</p>
+  <p class="links"><a href="mailto:pandey.vikas.prime@osaka-u.ac.jp">Email</a><a href="https://scholar.google.com/citations?hl=en&amp;user=w4yD_gEAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0002-6224-1040">ORCID</a><a href="https://researchmap.jp/pandeyv?lang=en">researchmap</a><a href="https://jp.linkedin.com/in/vikas-pandey-73a97a1a4">LinkedIn</a></p>
+ </div>
+ <figure>
+  <div class="dropbox"><img src="data:image/webp;base64,{{DROPIMG}}" alt="A round cluster of small spheres cut in half. The outer layer is grey and the core is blue."><canvas id="drop" aria-hidden="true"></canvas></div>
+  <figcaption>
+   <div class="cutter"><label for="cut">Cut it open</label><input type="range" id="cut" min="0" max="100" value="100"></div>
+   <p>In a synapse, the contact point between two brain cells, proteins can gather into a droplet, like oil in water. In our 2025 model, some of these droplets had a second one inside. This illustration shows the two layers.</p>
+   <ul class="key"><li><i style="background:#8d979f"></i>Outer layer: CaMKII and GluN2B</li><li><i style="background:var(--blue)"></i>Core: PSD-95 and stargazin</li></ul>
+  </figcaption>
+ </figure>
+</header>
+
+<section id="research"><div class="wrap">
+ <h2>Three questions I work on</h2>
+ <p>A computer model lets me change one thing and see what follows. You can do the same with the pictures below.</p>
+
+ <article class="study" id="synapse" data-s="on">
+  <h3>What keeps a synapse strong?</h3>
+  <div>
+   <p>Brain cells pass signals across a gap about 24 nanometres wide, thousands of times thinner than a hair. One side releases a chemical signal. The other side catches it with receptors. The signal is strongest when the two sides face each other.</p>
+   <p>Proteins help to line them up. They gather into droplets on each side, and a few of them reach across the gap. One of these is called neuroligin-1.</p>
+   <p>See what happens when neuroligin-1 lets go of the droplet.</p>
+  </div>
+  <figure>
+   <div class="sw" role="group" aria-label="Neuroligin-1"><button data-v="on" aria-pressed="true">Neuroligin-1 holds on</button><button data-v="off" aria-pressed="false">Neuroligin-1 lets go</button></div>
+   {{SYN}}
+   <div class="meter"><span>Signal received</span><div class="bar"><i></i></div><span><span class="on">100%</span><span class="off">76%</span></span></div>
+   <ul class="legend">{{SYNKEY}}</ul>
+  </figure>
+  <div class="full" aria-live="polite">
+   <ol class="chain">
+    <li><b>1. Binding</b><p class="on">Neuroligin-1 docks on the droplet inside the receiving cell.</p><p class="off">Neuroligin-1 can no longer dock on the droplet.</p></li>
+    <li><b>2. Alignment</b><p class="on">The receptors sit opposite the place where the signal is released.</p><p class="off">The receptors shift away from the place where the signal is released.</p></li>
+    <li><b>3. Signal</b><p class="on">The signal reaches many receptors.</p><p class="off">Fewer receptors open. In neurons, the signal <a href="https://doi.org/10.7554/eLife.31755">fell by 24%</a>.</p></li>
+    <li><b>4. Memory</b><p class="on">Strong synapses help to store what we learn.</p><p class="off">In rats, weakening synapses <a href="https://doi.org/10.1038/nature13294">switched off a learned fear</a>.</p></li>
+   </ol>
+   <p class="cap" style="margin-top:1.2rem">A simplified drawing. The 24% drop was measured in neurons that made neuroligin-1 without its inner tail (Haas et al., 2018). The memory result is from Nabavi et al. (2014).</p>
+  </div>
+  <div class="full found">
+   <h4>What we have found so far</h4>
+   <div class="mini">{{WHEEL}}<div><h4>Shape decides the layers</h4><p>The droplet forms its inner core only when proteins compete for the same partner, and when CaMKII has many binding sites on short linkers. That shape also lets CaMKII stay in one place for a long time, which a synapse needs in order to learn.</p><p><a href="https://doi.org/10.1016/j.celrep.2025.115504">Cell Reports, 2025</a></p></div></div>
+   <div class="mini two"><div><h4>Droplets gather receptors</h4><p>In our model, receptors push each other away. A droplet beneath them pulls them together all the same.</p>
+    <div class="pair"><div>{{DOTS1}}<p><b>With a droplet:</b> 74% of 50 receptors in one cluster</p></div><div>{{DOTS2}}<p><b>Without a droplet:</b> no cluster forms</p></div></div>
+    <p><a href="https://doi.org/10.64898/2026.10.24.761593">bioRxiv preprint, 2026</a></p></div></div>
+  </div>
+ </article>
+
+ <article class="study" id="connectomics">
+  <h3>Can we read the brain’s wiring from pictures?</h3>
+  <div>
+   <p>To see how neurons connect, researchers photograph very thin slices of brain with an electron microscope. Each cell then has to be followed from slice to slice. Even a tiny piece of tissue holds far too many cells to trace by hand.</p>
+   <p>I work on AI methods that trace the cells, and on ways to help people find and fix the mistakes. From the traced cells we can draw the wiring, and then ask what a circuit does. One example is how the front of the brain keeps something in mind for a few seconds.</p>
+   <p>I do this with colleagues at RIKEN and the National Institute for Physiological Sciences.</p>
+  </div>
+  <figure id="trace">
+   <div class="sw"><button id="all">Trace every cell</button><button id="none">Clear</button></div>
+   <div class="em"><div><img src="data:image/webp;base64,{{EM}}" alt="Drawing of a thin slice of brain tissue, packed with the outlines of many cells"><svg viewBox="0 0 1200 768" preserveAspectRatio="none" aria-hidden="true">{{CELLS}}</svg></div></div>
+   <p class="say" aria-live="polite" id="say">Choose any shape in the picture to trace that cell.</p>
+   <figcaption>A computer drawing that imitates an electron microscope picture. It is not real data.</figcaption>
+  </figure>
+ </article>
+
+ <article class="study" id="systems" data-h="on">
+  <h3>What tips a healthy cell into disease?</h3>
+  <div>
+   <p>A cell is a network, so a change in one part travels to the others. In a heart muscle cell, each beat is a wave of calcium. When the mitochondria, which supply the cell’s energy, lose their charge, strong and weak beats can start to alternate. This can lead to dangerous heart rhythms.</p>
+   <p>Our model followed the chain of causes. Failing mitochondria make more reactive oxygen, and this disturbs the channels and pumps of the cell’s calcium store. <a href="https://doi.org/10.1371/journal.pcbi.1008624">PLoS Computational Biology, 2021</a></p>
+   <p>The long-term aim is a bio-digital twin: a computer copy of living tissue, on which an idea can be tested before it is tried on a person. I am working towards twins for the heart and blood vessels, liver disease and cartilage.</p>
+  </div>
+  <figure>
+   <div class="sw"><button data-v="on" aria-pressed="true">Healthy mitochondria</button><button data-v="off" aria-pressed="false">Failing mitochondria</button><button id="play">Play the beats</button></div>
+   {{HEART}}
+   <figcaption style="margin-top:.8rem"><span class="hs">Every beat is equally strong.</span> A simplified drawing of calcium in one heart cell, based on our 2021 papers.</figcaption>
+  </figure>
+ </article>
+</div></section>
+
+<section id="next"><div class="wrap">
+ <h2>What comes next</h2>
+ <p>So far, our models show the receiving side of a synapse. The next step is to add the other side, and to find out how strongly the proteins must hold on to keep the two sides facing each other. The calculations are large, so we plan to run them on supercomputers.</p>
+ <ol class="road">{{ROAD}}</ol>
+ <div class="cols">
+  <div><h4>Why the synapse matters</h4><p>People with Alzheimer’s disease have <a href="https://doi.org/10.1038/s41598-020-63255-6">less neuroligin-1 in the hippocampus</a>, a part of the brain that memory depends on. Our model will not simulate the disease. It can show which bonds matter most, so that experiments can test those first.</p></div>
+  <div><h4>Next in brain connectomics</h4><p>Turn traced wiring into working models of circuits, starting with the circuits behind working memory.</p></div>
+  <div><h4>Next in systems biology</h4><p>Build models automatically from data, with less trial and error. My test cases are drug resistance in breast cancer, and how gut tissue grown in the lab handles fat.</p></div>
+ </div>
+</div></section>
+
+<section id="papers"><div class="wrap">
+ <h2>Selected papers and talks</h2>
+ <p style="margin-bottom:2rem">My full list is on <a href="https://scholar.google.com/citations?hl=en&amp;user=w4yD_gEAAAAJ">Google Scholar</a> and <a href="https://researchmap.jp/pandeyv?lang=en">researchmap</a>.</p>
+ {{PAPERS}}
+</div></section>
+
+<section id="cv"><div class="wrap split">
+ <h2>CV</h2>
+ <div>
+  <h4>Recent news</h4>{{NEWS}}
+  <h4>Positions</h4>{{POSTS}}
+  <h4>Education</h4>{{EDU}}
+  <h4>Grants and awards</h4>{{GRANTS}}
+  <h4>Service</h4><p>External expert for the Japan Science and Technology Agency. Reviewer for Scientific Reports, Journal of Theoretical Biology, Nonlinear Dynamics and other journals. Member of the Biophysical Society, Japan Neuroscience Society, Japanese Society for Mathematical Biology and American Heart Association.</p>
+ </div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap"><p class="ask">Curious about one of these questions too?</p><p>I am always glad to hear from people who would like to work on them together.</p><p style="margin:0"><a href="mailto:pandey.vikas.prime@osaka-u.ac.jp">pandey.vikas.prime@osaka-u.ac.jp</a></p></div></footer>
+<script>window.DROP="{{DROP}}";</script>
+<script>
+{{DROPJS}}
+(function(){
+ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function press(bs,b){bs.forEach(function(o){o.setAttribute('aria-pressed',o===b)})}
+ /* synapse */
+ var S=$('#synapse'),sb=$$('.sw button',S);
+ sb.forEach(function(b){b.onclick=function(){press(sb,b);S.dataset.s=b.dataset.v;S.classList.remove('go');void S.offsetWidth;S.classList.add('go');
+  $('#synT').textContent=b.dataset.v==='on'?'Two cells face each other across a gap. Neuroligin-1 holds the receptors opposite the place where signal molecules are released.':'Neuroligin-1 has let go. The receptors have moved to the side, away from the place where signal molecules are released.'}});
+ /* tissue */
+ var cells=$$('.em path'),say=$('#say'),tint=['#7aa8cf','#a9bccb','#5b91bd','#c0d0dc','#8ea3b5','#93b9c4'],what=[
+  'a dendrite, the branch that collects signals. The dark ovals are mitochondria, which supply its energy.',
+  'a dendritic spine, the receiving side of a synapse.',
+  'an axon terminal, the sending side of a synapse. The small circles are packets of signal molecules.',
+  'an axon, a thin cable that carries signals to other cells.',
+  'a glial cell. It fills the gaps and supports the neurons.',
+  'an axon wrapped in myelin, the insulation that makes signals travel faster.'],timer=0;
+ function count(){return cells.filter(function(c){return c.classList.contains('t')}).length}
+ function left(){var k=count();return k===cells.length?' That was the last one.':' '+k+' of '+cells.length+' cells traced.'}
+ cells.forEach(function(c,i){c.style.setProperty('--c',tint[(i*7)%6]);c.addEventListener('click',function(){var on=c.classList.toggle('t');say.textContent=on?'You traced '+what[+c.dataset.k]+left():'Trace removed.'+left()})});
+ $('#all').onclick=function(){clearInterval(timer);var q=cells.filter(function(c){return!c.classList.contains('t')}),done=function(){say.textContent='All '+cells.length+' cells traced, in one slice. A real piece of tissue has thousands of slices.'};
+  if(calm){q.forEach(function(c){c.classList.add('t')});return done()}
+  timer=setInterval(function(){for(var i=0;i<3&&q.length;i++)q.splice(Math.random()*q.length|0,1)[0].classList.add('t');if(!q.length){clearInterval(timer);done()}},28)};
+ $('#none').onclick=function(){clearInterval(timer);cells.forEach(function(c){c.classList.remove('t')});say.textContent='Choose any shape in the picture to trace that cell.'};
+ /* heart */
+ var H=$('#systems'),hb=$$('.sw button[data-v]',H),beat=$('#beat'),clip=$('#clipr'),glow=$('#glow'),X0=44,P=70,N=8,run=0;
+ function f(t){return t<0?0:(1-Math.exp(-t/3.4))*Math.exp(-t/17)/.548}
+ function level(x){var k=Math.floor((x-X0)/P);if(k<0||k>=N)return 0;var A=H.dataset.h==='on'||k%2===0?1:.42;return A*f(x-X0-k*P-6)}
+ function trace(){var d='M34 300';for(var x=X0;x<=X0+P*N;x+=1.4)d+='L'+x.toFixed(1)+' '+(300-level(x)*108).toFixed(1);beat.setAttribute('d',d)}
+ function still(){cancelAnimationFrame(run);clip.setAttribute('width',640);glow.style.opacity=0}
+ function play(){cancelAnimationFrame(run);if(calm)return still();var t0=0;run=requestAnimationFrame(function g(t){t0=t0||t;var x=X0+(t-t0)/680*P;if(x>X0+P*N)return still();clip.setAttribute('width',x);glow.style.opacity=(level(x)*.62).toFixed(3);run=requestAnimationFrame(g)})}
+ hb.forEach(function(b){b.onclick=function(){press(hb,b);H.dataset.h=b.dataset.v;trace();$('.hs').textContent=b.dataset.v==='on'?'Every beat is equally strong.':'Strong and weak beats take turns.';play()}});
+ $('#play').onclick=play;trace();
+})();
+</script>
+</body>
+</html>
